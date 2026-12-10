@@ -1,6 +1,6 @@
 Class {
-	#name : #FTVUMLTraitDescriptor,
-	#superclass : #RSUMLAbstractModelDescriptor,
+	#name : 'FTVUMLTraitDescriptor',
+	#superclass : 'RSUMLAbstractModelDescriptor',
 	#instVars : [
 		'instVars',
 		'methods',
@@ -10,22 +10,24 @@ Class {
 		'methodsLimit',
 		'classname'
 	],
-	#category : #'TraitsVisualization-Roassal'
+	#category : 'TraitsVisualization-Roassal',
+	#package : 'TraitsVisualization',
+	#tag : 'Roassal'
 }
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> classname [
 
 	^ classname
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> classname: anObject [
 
 	classname := anObject
 ]
 
-{ #category : #public }
+{ #category : 'public' }
 FTVUMLTraitDescriptor >> forPharo [
 
 	self
@@ -42,79 +44,79 @@ FTVUMLTraitDescriptor >> forPharo [
 		methodsLimit: SmallInteger maxVal
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> instVarSelector [
 
 	^ instVarSelector
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> instVarSelector: anObject [
 
 	instVarSelector := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> instVars [
 
 	^ instVars
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> instVars: anObject [
 
 	instVars := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> isAbstract [
 
 	^ false
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> methodSelector [
 
 	^ methodSelector
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> methodSelector: anObject [
 
 	methodSelector := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> methods [
 
 	^ methods
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> methods: anObject [
 
 	methods := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> methodsLimit [
 
 	^ methodsLimit
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> methodsLimit: anObject [
 
 	methodsLimit := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> traits [
 
 	^ traits
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitDescriptor >> traits: anObject [
 
 	traits := anObject

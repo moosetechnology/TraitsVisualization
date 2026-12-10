@@ -1,13 +1,15 @@
 Class {
-	#name : #FTVExpandingBoxes,
-	#superclass : #RSExpandingBoxes,
+	#name : 'FTVExpandingBoxes',
+	#superclass : 'RSExpandingBoxes',
 	#instVars : [
 		'children'
 	],
-	#category : #'TraitsVisualization-Roassal'
+	#category : 'TraitsVisualization-Roassal',
+	#package : 'TraitsVisualization',
+	#tag : 'Roassal'
 }
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 FTVExpandingBoxes class >> example [
 
 	<script>
@@ -18,7 +20,7 @@ FTVExpandingBoxes class >> example [
 		children: [ :trait | trait traitComposition traits ]
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 FTVExpandingBoxes class >> runOnItem: anItem children: aBlockOrValuable [
 
 	^ (self new
@@ -26,7 +28,7 @@ FTVExpandingBoxes class >> runOnItem: anItem children: aBlockOrValuable [
 		   addItem: anItem) run
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 FTVExpandingBoxes class >> runOnItems: someItems children: aBlockOrValuable [
 
 	self new
@@ -35,14 +37,14 @@ FTVExpandingBoxes class >> runOnItems: someItems children: aBlockOrValuable [
 		run
 ]
 
-{ #category : #adding }
+{ #category : 'adding' }
 FTVExpandingBoxes >> addItem: anItem [
 
 	canvas add: (self nodeFor: anItem).
 	self update
 ]
 
-{ #category : #adding }
+{ #category : 'adding' }
 FTVExpandingBoxes >> addItems: someItems [
 
 	canvas add: (RSComposite new
@@ -52,31 +54,31 @@ FTVExpandingBoxes >> addItems: someItems [
 	self update
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVExpandingBoxes >> canvas: aRSCanvas [
 
 	canvas := aRSCanvas
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVExpandingBoxes >> children [
 
 	^ children ifNil: [ :item | children := {  } ]
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVExpandingBoxes >> children: anObject [
 
 	children := anObject
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVExpandingBoxes >> childrenFor: anItem [
 
 	^ self children value: anItem
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVExpandingBoxes >> initialize [
 
 	super initialize.
@@ -85,7 +87,7 @@ FTVExpandingBoxes >> initialize [
 		 menu add: 'Browse' target: element model selector: #browse ])
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 FTVExpandingBoxes >> nodeFor: anItem [
 
 	| com |
@@ -97,7 +99,7 @@ FTVExpandingBoxes >> nodeFor: anItem [
 	^ com
 ]
 
-{ #category : #events }
+{ #category : 'events' }
 FTVExpandingBoxes >> open: shape [
 
 	shape addAll: ((self childrenFor: shape model) collect: [ :item |
@@ -105,14 +107,14 @@ FTVExpandingBoxes >> open: shape [
 	self update
 ]
 
-{ #category : #events }
+{ #category : 'events' }
 FTVExpandingBoxes >> processEvent: anEvent [
 
 	self flag:
 		'This is empty to avoid triggering left click action when right clicking. It should be improved at superclass level (in Roassal3)'
 ]
 
-{ #category : #action }
+{ #category : 'action' }
 FTVExpandingBoxes >> processLeftClick: evt [
 
 	| shape |
@@ -122,7 +124,7 @@ FTVExpandingBoxes >> processLeftClick: evt [
 		ifNotEmpty: [ self close: shape ]
 ]
 
-{ #category : #running }
+{ #category : 'running' }
 FTVExpandingBoxes >> run [
 
 	canvas open

@@ -1,27 +1,29 @@
 Class {
-	#name : #FTVTraitsTagging,
-	#superclass : #Object,
+	#name : 'FTVTraitsTagging',
+	#superclass : 'Object',
 	#instVars : [
 		'kinds',
 		'colorDict'
 	],
-	#category : #'TraitsVisualization-Utils'
+	#category : 'TraitsVisualization-Utils',
+	#package : 'TraitsVisualization',
+	#tag : 'Utils'
 }
 
-{ #category : #querying }
+{ #category : 'querying' }
 FTVTraitsTagging >> allTraits [
 
 	^ self relationTraits , self propertyTraits , self technicalTraits
 	  , self entityTraits
 ]
 
-{ #category : #querying }
+{ #category : 'querying' }
 FTVTraitsTagging >> colorForTrait: aTrait [
 
 	^ colorDict at: (self kind: aTrait)
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVTraitsTagging >> entityTraits [
 
 	^ {
@@ -66,7 +68,7 @@ FTVTraitsTagging >> entityTraits [
 		  FamixTAttribute }
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTraitsTagging >> initialize [
 
 	super initialize.
@@ -78,7 +80,7 @@ FTVTraitsTagging >> initialize [
 	self initializeKindsDictionary
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTraitsTagging >> initializeKindsDictionary [
 
 	kinds := Dictionary new.
@@ -88,7 +90,7 @@ FTVTraitsTagging >> initializeKindsDictionary [
 	kinds at: 'Entity' put: self entityTraits
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVTraitsTagging >> kind: aTrait [
 
 	^ kinds keyAtValue: (kinds value
@@ -96,7 +98,7 @@ FTVTraitsTagging >> kind: aTrait [
 			   ifNone: [ ^ 'Technical' ])
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVTraitsTagging >> propertyTraits [
 
 	^ {
@@ -143,7 +145,7 @@ FTVTraitsTagging >> propertyTraits [
 		  FamixTSourceEntity }
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVTraitsTagging >> relationTraits [
 
 	^ {
@@ -169,7 +171,7 @@ FTVTraitsTagging >> relationTraits [
 		  FamixTWithFileIncludes }
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVTraitsTagging >> technicalTraits [
 
 	^ {

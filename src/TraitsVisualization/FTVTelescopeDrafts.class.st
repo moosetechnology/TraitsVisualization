@@ -1,13 +1,15 @@
 Class {
-	#name : #FTVTelescopeDrafts,
-	#superclass : #Object,
+	#name : 'FTVTelescopeDrafts',
+	#superclass : 'Object',
 	#instVars : [
 		'visu'
 	],
-	#category : #'TraitsVisualization-Telescope'
+	#category : 'TraitsVisualization-Telescope',
+	#package : 'TraitsVisualization',
+	#tag : 'Telescope'
 }
 
-{ #category : #dynamic }
+{ #category : 'dynamic' }
 FTVTelescopeDrafts >> addShapeFor: aTrait [
 
 	| shape |
@@ -25,7 +27,7 @@ FTVTelescopeDrafts >> addShapeFor: aTrait [
 	^ shape
 ]
 
-{ #category : #drafts }
+{ #category : 'drafts' }
 FTVTelescopeDrafts >> butterfly: aTrait [
 
 	TLButterfly new
@@ -35,7 +37,7 @@ FTVTelescopeDrafts >> butterfly: aTrait [
 		open
 ]
 
-{ #category : #drafts }
+{ #category : 'drafts' }
 FTVTelescopeDrafts >> cycleDependencies: aTrait [
 
 	visu := TLCycleDependencies new
@@ -54,7 +56,7 @@ FTVTelescopeDrafts >> cycleDependencies: aTrait [
 	^ visu open
 ]
 
-{ #category : #drafts }
+{ #category : 'drafts' }
 FTVTelescopeDrafts >> cycleDependenciesAllTraits [
 
 	TLCycleDependencies new
@@ -65,7 +67,7 @@ FTVTelescopeDrafts >> cycleDependenciesAllTraits [
 		open
 ]
 
-{ #category : #dynamic }
+{ #category : 'dynamic' }
 FTVTelescopeDrafts >> dynamicVisuForTrait2: aTrait [
 
 	visu layout: TLTreeLayout new useOutgoingLinks.
@@ -83,7 +85,7 @@ FTVTelescopeDrafts >> dynamicVisuForTrait2: aTrait [
 	visu open
 ]
 
-{ #category : #dynamic }
+{ #category : 'dynamic' }
 FTVTelescopeDrafts >> dynamicVisuForTrait: aTrait [
 
 	| origin |
@@ -100,7 +102,7 @@ FTVTelescopeDrafts >> dynamicVisuForTrait: aTrait [
 	visu open
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTelescopeDrafts >> initialize [
 
 	super initialize.
@@ -110,7 +112,7 @@ FTVTelescopeDrafts >> initialize [
 		position: #top
 ]
 
-{ #category : #drafts }
+{ #category : 'drafts' }
 FTVTelescopeDrafts >> pathBuilder: aTrait [
 
 	TLPathBuilder new

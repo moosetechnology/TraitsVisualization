@@ -1,16 +1,18 @@
 Class {
-	#name : #FTVTraitsFilter,
-	#superclass : #SpPresenter,
+	#name : 'FTVTraitsFilter',
+	#superclass : 'SpPresenter',
 	#instVars : [
 		'traits',
 		'selection',
 		'selectedTraits',
 		'button'
 	],
-	#category : #'TraitsVisualization-Utils'
+	#category : 'TraitsVisualization-Utils',
+	#package : 'TraitsVisualization',
+	#tag : 'Utils'
 }
 
-{ #category : #layout }
+{ #category : 'layout' }
 FTVTraitsFilter class >> defaultLayout [
 
 	^ SpPanedLayout newHorizontal
@@ -22,21 +24,21 @@ FTVTraitsFilter class >> defaultLayout [
 		  yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 FTVTraitsFilter class >> open [
 
 	<script>
 	self new open
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTraitsFilter >> initialize [
 
 	super initialize.
 	selectedTraits := OrderedCollection new
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTraitsFilter >> initializePresenters [
 
 	super initializePresenters.
@@ -61,20 +63,20 @@ FTVTraitsFilter >> initializePresenters [
 		          selectedTraits inspect ]
 ]
 
-{ #category : #testing }
+{ #category : 'testing' }
 FTVTraitsFilter >> isSelected: aTrait [
 
 	^ selectedTraits includes: aTrait
 ]
 
-{ #category : #selection }
+{ #category : 'selection' }
 FTVTraitsFilter >> selectTrait: aTrait [
 
 	selectedTraits add: aTrait.
 	selection items: selectedTraits
 ]
 
-{ #category : #selection }
+{ #category : 'selection' }
 FTVTraitsFilter >> unselectTrait: aTrait [
 
 	selectedTraits remove: aTrait.

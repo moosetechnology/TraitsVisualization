@@ -1,13 +1,15 @@
 Class {
-	#name : #FTVUMLTraitBuilder,
-	#superclass : #RSUMLAbstractBuilder,
+	#name : 'FTVUMLTraitBuilder',
+	#superclass : 'RSUMLAbstractBuilder',
 	#instVars : [
 		'traits'
 	],
-	#category : #'TraitsVisualization-Roassal'
+	#category : 'TraitsVisualization-Roassal',
+	#package : 'TraitsVisualization',
+	#tag : 'Roassal'
 }
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVUMLTraitBuilder >> initialize [
 
 	super initialize.
@@ -16,12 +18,12 @@ FTVUMLTraitBuilder >> initialize [
 		renderer: RSBasicUMLClassRenderer new
 ]
 
-{ #category : #hooks }
+{ #category : 'hooks' }
 FTVUMLTraitBuilder >> objects [
 	^ traits
 ]
 
-{ #category : #rendering }
+{ #category : 'rendering' }
 FTVUMLTraitBuilder >> renderIn: aCanvas [
 
 	super renderIn: aCanvas.
@@ -34,7 +36,7 @@ FTVUMLTraitBuilder >> renderIn: aCanvas [
 	renderer setUpCanvas: aCanvas
 ]
 
-{ #category : #accessing }
+{ #category : 'accessing' }
 FTVUMLTraitBuilder >> traits: anObject [
 
 	traits := anObject

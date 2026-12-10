@@ -1,1 +1,1 @@
-Package { #name : #TraitsVisualization }
+Package { #name : 'TraitsVisualization' }

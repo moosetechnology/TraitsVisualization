@@ -1,15 +1,18 @@
 Class {
-	#name : #FTVTraitsExplorer,
-	#superclass : #SpPresenter,
+	#name : 'FTVTraitsExplorer',
+	#superclass : 'SpPresenter',
 	#instVars : [
 		'traitsList',
 		'view',
-		'categories'
+		'categories',
+		'packages'
 	],
-	#category : #'TraitsVisualization-Browser'
+	#category : 'TraitsVisualization-Browser',
+	#package : 'TraitsVisualization',
+	#tag : 'Browser'
 }
 
-{ #category : #layout }
+{ #category : 'layout' }
 FTVTraitsExplorer class >> defaultLayout [
 
 	^ SpPanedLayout newHorizontal
@@ -22,25 +25,37 @@ FTVTraitsExplorer class >> defaultLayout [
 		  yourself
 ]
 
-{ #category : #'instance creation' }
+{ #category : 'instance creation' }
 FTVTraitsExplorer class >> open [
 
 	<script>
-	self new open
+	(self on: {  }) open
 ]
 
-{ #category : #specs }
+{ #category : 'instance creation' }
+FTVTraitsExplorer class >> openOn: aPackage [
+
+	(self on: { aPackage }) open
+]
+
+{ #category : 'instance creation' }
+FTVTraitsExplorer class >> openOnAll: aCollectionOfPackages [
+
+	(self on: aCollectionOfPackages) open
+]
+
+{ #category : 'specs' }
 FTVTraitsExplorer class >> title [
 
 	^ 'Traits Visualization'
 ]
 
-{ #category : #specs }
+{ #category : 'specs' }
 FTVTraitsExplorer class >> windowSize [
 	^ 900 @ 600
 ]
 
-{ #category : #'visualization - boxes' }
+{ #category : 'visualization - boxes' }
 FTVTraitsExplorer >> addBoxesToMenu: menu [
 
 	menu addItem: [ :item |
@@ -49,7 +64,7 @@ FTVTraitsExplorer >> addBoxesToMenu: menu [
 			action: [ self visualizeAsBoxes: traitsList selectedItem ] ]
 ]
 
-{ #category : #'visualization - tree' }
+{ #category : 'visualization - tree' }
 FTVTraitsExplorer >> addTreeToMenu: menu [
 
 	menu addItem: [ :item |
@@ -58,7 +73,7 @@ FTVTraitsExplorer >> addTreeToMenu: menu [
 			action: [ self visualizeAsTree: traitsList selectedItem ] ]
 ]
 
-{ #category : #'visualization - UML' }
+{ #category : 'visualization - UML' }
 FTVTraitsExplorer >> addUMLToMenu: menu [
 
 	menu addItem: [ :item |
@@ -67,7 +82,7 @@ FTVTraitsExplorer >> addUMLToMenu: menu [
 			action: [ self visualizeAsUML: traitsList selectedItem ] ]
 ]
 
-{ #category : #'visualization - boxes' }
+{ #category : 'visualization - boxes' }
 FTVTraitsExplorer >> buildBoxesVisualizationFor: aTrait [
 
 	view script: [ :canvas |
@@ -79,7 +94,7 @@ FTVTraitsExplorer >> buildBoxesVisualizationFor: aTrait [
 		canvas @ RSCanvasController ]
 ]
 
-{ #category : #'visualization - tree' }
+{ #category : 'visualization - tree' }
 FTVTraitsExplorer >> buildTreeVisualizationFor: aTrait [
 
 	| visualization |
@@ -90,7 +105,7 @@ FTVTraitsExplorer >> buildTreeVisualizationFor: aTrait [
 	view canvas zoomToFit
 ]
 
-{ #category : #'visualization - UML' }
+{ #category : 'visualization - UML' }
 FTVTraitsExplorer >> buildUMLVisualizationFor: aTrait [
 
 	view script: [ :canvas |
@@ -102,18 +117,19 @@ FTVTraitsExplorer >> buildUMLVisualizationFor: aTrait [
 		canvas @ RSCanvasController ]
 ]
 
-{ #category : #helpers }
+{ #category : 'helpers' }
 FTVTraitsExplorer >> categories [
 
+	| packagesTags |
 	self flag: 'Maybe a better way to do it'.
-	^ (RPackageOrganizer default packageNamed: 'Famix-Traits') classTags
-		  asOrderedCollection
-		  add: ((RPackageOrganizer default packageNamed: 'Moose-Query')
-				   classTagNamed: 'Traits');
-		  yourself
+	packagesTags := (PackageOrganizer default packageNamed: 'Famix-Traits') tags asOrderedCollection
+		                add: ((PackageOrganizer default packageNamed: 'Moose-Query') tags detect: [ :tag | tag name = 'Traits' ]);
+		                yourself.
+	self packages ifNotNil: [ packagesTags addAll: (self packages flatCollect: #tags) ].
+	^ packagesTags
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTraitsExplorer >> initializePresenters [
 
 	super initializePresenters.
@@ -129,7 +145,7 @@ FTVTraitsExplorer >> initializePresenters [
 	view := SpRoassalPresenter new
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTraitsExplorer >> initializeTraitsList [
 
 	traitsList := self newList
@@ -139,7 +155,7 @@ FTVTraitsExplorer >> initializeTraitsList [
 		              contextMenu: self traitsMenu
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTraitsExplorer >> initializeWindow: aWindowPresenter [
 
 	super initializeWindow: aWindowPresenter.
@@ -147,7 +163,19 @@ FTVTraitsExplorer >> initializeWindow: aWindowPresenter [
 	aWindowPresenter initialExtent: self class windowSize
 ]
 
-{ #category : #initialization }
+{ #category : 'accessing' }
+FTVTraitsExplorer >> packages [
+
+	^ packages
+]
+
+{ #category : 'accessing - model' }
+FTVTraitsExplorer >> setModelBeforeInitialization: aCollectionOfPackages [
+
+	packages := aCollectionOfPackages
+]
+
+{ #category : 'initialization' }
 FTVTraitsExplorer >> traitsMenu [
 
 	| menu |
@@ -162,7 +190,7 @@ FTVTraitsExplorer >> traitsMenu [
 	^ menu
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVTraitsExplorer >> traitsToShowAround: aTrait [
 
 	^ {
@@ -171,19 +199,19 @@ FTVTraitsExplorer >> traitsToShowAround: aTrait [
 		  aTrait traitComposition allTraits } flattened asSet
 ]
 
-{ #category : #'visualization - boxes' }
+{ #category : 'visualization - boxes' }
 FTVTraitsExplorer >> visualizeAsBoxes: aTrait [
 
 	aTrait ifNotNil: [ self buildBoxesVisualizationFor: aTrait ]
 ]
 
-{ #category : #'visualization - tree' }
+{ #category : 'visualization - tree' }
 FTVTraitsExplorer >> visualizeAsTree: aTrait [
 
 	aTrait ifNotNil: [ self buildTreeVisualizationFor: aTrait ]
 ]
 
-{ #category : #'visualization - UML' }
+{ #category : 'visualization - UML' }
 FTVTraitsExplorer >> visualizeAsUML: aTrait [
 
 	aTrait ifNotNil: [ self buildUMLVisualizationFor: aTrait ]

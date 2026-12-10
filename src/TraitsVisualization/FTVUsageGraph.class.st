@@ -1,19 +1,21 @@
 Class {
-	#name : #FTVUsageGraph,
-	#superclass : #TLCycleDependencies,
+	#name : 'FTVUsageGraph',
+	#superclass : 'TLCycleDependencies',
 	#instVars : [
 		'mainTrait'
 	],
-	#category : #'TraitsVisualization-Telescope'
+	#category : 'TraitsVisualization-Telescope',
+	#package : 'TraitsVisualization',
+	#tag : 'Telescope'
 }
 
-{ #category : #configuration }
+{ #category : 'configuration' }
 FTVUsageGraph >> borderColorFor: aTrait [
 
-	^ FTVTraitsTagging new colorForTrait: aTrait
+	^ "FTVTraitsTagging new colorForTrait: aTrait" Color black
 ]
 
-{ #category : #building }
+{ #category : 'building' }
 FTVUsageGraph >> buildVisualization [
 
 	super buildVisualization.
@@ -32,7 +34,7 @@ FTVUsageGraph >> buildVisualization [
 		(TLCustomAction block: [ :node | node entity browse ]) onRightClick
 ]
 
-{ #category : #configuration }
+{ #category : 'configuration' }
 FTVUsageGraph >> defaultColorForNode: aTrait [
 
 	^ mainTrait = aTrait
@@ -40,7 +42,7 @@ FTVUsageGraph >> defaultColorForNode: aTrait [
 		  ifFalse: [ Color white ]
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVUsageGraph >> forTrait: aTrait [
 
 	mainTrait := aTrait.
@@ -49,14 +51,14 @@ FTVUsageGraph >> forTrait: aTrait [
 		property: [ :trait | trait traits ]
 ]
 
-{ #category : #configuration }
+{ #category : 'configuration' }
 FTVUsageGraph >> popup [
 
-	^ (TLPopUpAction new textBlock: [ :t | FTVTraitsTagging new kind: t ])
-		  onMouseOver
+	^ "(TLPopUpAction new textBlock: [ :t | FTVTraitsTagging new kind: t ])
+		  onMouseOver" super popup
 ]
 
-{ #category : #initialization }
+{ #category : 'initialization' }
 FTVUsageGraph >> traitsToShowAround: aTrait [
 
 	^ {
